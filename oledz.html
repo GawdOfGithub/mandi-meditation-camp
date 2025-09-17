@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandi Meditation Camp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        html {
+            font-size: 16px;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Roboto', sans-serif;
+            color: #222;
+            background: #f6f7f9;
+            overflow-x: hidden;
+            overflow-y: hidden;
+            overscroll-behavior: none;
+            touch-action: none;
+        }
+        .main-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #7e57c2;
+                font-family: 'Orbitron', sans-serif;
+                font-size: 2.3rem;
+                font-weight: 800;
+                letter-spacing: 2.5px;
+                margin-top: 2.5rem;
+                margin-bottom: 0.5rem;
+                text-align: center;
+                animation: fadeInDown 1.2s cubic-bezier(.4,2,.6,1) 0.2s both, logoGlow 2.5s ease-in-out infinite alternate;
+                background: linear-gradient(90deg, #ffb347 10%, #b39ddb 40%, #4db6ac 90%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+                text-fill-color: transparent;
+                text-shadow: 0 2px 16px #b39ddb66, 0 1px 2px #fff8;
+            }
+        @keyframes fadeInDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes logoGlow {
+            0% {
+                text-shadow: 0 0 0px #b39ddb, 0 0 0px #4db6ac;
+            }
+            100% {
+                text-shadow: 0 0 16px #b39ddb, 0 0 8px #4db6ac;
+            }
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #7e57c2;
+            font-size: 1rem;
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #4db6ac;
+        }
+        .nav-links .nav-contact {
+            font-weight: 500;
+            border: 1px solid #b39ddb;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .nav-links .nav-contact:hover {
+            background-color: #ede7f6;
+            border-color: #7e57c2;
+        }
+        .hero-section {
+            height: 100vh;
+            background-image: linear-gradient(135deg, rgba(224, 247, 250, 0.7) 0%, rgba(179, 157, 219, 0.7) 100%), url('image.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(60, 50, 100, 0.45);
+            z-index: 1;
+        }
+        .hero-content {
+            max-width: 90vw;
+            padding: 1.2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-content h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 0.7rem;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #4db6ac 10%, #b39ddb 60%, #ffb347 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            text-shadow: 0 2px 16px #b39ddb66, 0 1px 2px #fff8;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-width: 90vw;
+            margin-left: auto;
+            margin-right: auto;
+            color: #1a1a1a;
+            background: rgba(255,255,255,0.85);
+            border-radius: 12px;
+            padding: 0.7em 1em;
+            font-weight: 500;
+        }
+        .cta-button {
+            background: linear-gradient(90deg, #4db6ac 60%, #b39ddb 100%);
+            color: #fff;
+            padding: 0.8rem 2.2rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(77, 182, 172, 0.18);
+        }
+        .cta-button:hover {
+            background: linear-gradient(90deg, #b39ddb 0%, #4db6ac 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(77, 182, 172, 0.28);
+        }
+        @media (min-width: 600px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            .cta-button {
+                font-size: 1.15rem;
+            }
+        }
+        @media (min-width: 900px) {
+            .hero-content h1 {
+                font-size: 4rem;
+            }
+            .hero-content p {
+                font-size: 1.3rem;
+            }
+            .cta-button {
+                font-size: 1.2rem;
+            }
+        }
+        /* Courses Section */
+        .courses-section {
+            background: #fff;
+            padding: 60px 0 80px 0;
+            text-align: center;
+        }
+        .courses-section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #7e57c2;
+        }
+        .courses-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 24px;
+        }
+        .course-card {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(179, 157, 219, 0.10);
+            padding: 32px 20px;
+            max-width: 320px;
+            min-width: 220px;
+            transition: transform 0.3s cubic-bezier(.4,2,.6,1), box-shadow 0.3s;
+            color: #333;
+        }
+        .course-card:hover {
+            transform: translateY(-10px) scale(1.04);
+            box-shadow: 0 8px 32px rgba(77, 182, 172, 0.18);
+        }
+        .course-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #4db6ac;
+        }
+        .course-card p {
+            font-size: 1rem;
+            margin-bottom: 18px;
+            color: #1a1a1a;
+            background: rgba(255,255,255,0.85);
+            border-radius: 8px;
+            padding: 0.5em 0.7em;
+            font-weight: 500;
+        }
+        .enroll-btn {
+            background: linear-gradient(90deg, #4db6ac 60%, #b39ddb 100%);
+            color: #fff;
+            padding: 10px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 2px 10px rgba(77, 182, 172, 0.10);
+        }
+        .enroll-btn:hover {
+            background: linear-gradient(90deg, #b39ddb 0%, #4db6ac 100%);
+            transform: scale(1.07);
+        }
+        @media (max-width: 800px) {
+            html, body {
+                overflow: hidden !important;
+                overscroll-behavior: none !important;
+                touch-action: none !important;
+                position: fixed;
+                width: 100vw;
+                height: 100vh;
+            }
+            .courses-list {
+                flex-direction: column;
+                gap: 16px;
+            }
+            .course-card {
+                max-width: 95vw;
+                min-width: 0;
+            }
+        }
+
+        .calm-bg-anim {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            background: linear-gradient(120deg, #e0c3fc 0%, #b2f0e6 100%);
+            opacity: 0.7;
+            animation: calmGradientMove 12s ease-in-out infinite alternate;
+        }
+        @keyframes calmGradientMove {
+            0% {
+                background-position: 0% 50%;
+                background: linear-gradient(120deg, #e0c3fc 0%, #b2f0e6 100%);
+            }
+            50% {
+                background-position: 100% 50%;
+                background: linear-gradient(120deg, #b2f0e6 0%, #e0c3fc 100%);
+            }
+            100% {
+                background-position: 0% 50%;
+                background: linear-gradient(120deg, #e0c3fc 0%, #b2f0e6 100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calm-bg-anim"></div>
+    <audio id="bg-music" src="calm.mp3" autoplay loop preload="auto" style="display:none;"></audio>
+    <button id="music-toggle" style="position:fixed;top:18px;right:18px;z-index:100;background:#fff8;border:none;border-radius:50%;box-shadow:0 2px 8px #b39ddb44;padding:0.7em 1em;cursor:pointer;font-size:1.2rem;">🔊</button>
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="logo">Mandi Meditation Camp</div>
+        </nav>
+    </header>
+
+    <main class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" style="position:relative;z-index:2;">
+            <h1>Awaken Your Inner Peace</h1>
+            <p>Begin your journey to self-discovery and tranquility. Explore our curated spirituality courses designed to guide you toward mindfulness, balance, and enlightenment.</p>
+            <a href="#courses" class="cta-button">Browse Courses</a>
+        </div>
+    </main>
+
+    <section id="courses" class="courses-section">
+        <h2>Our Spirituality Courses</h2>
+        <div class="courses-list">
+            <div class="course-card">
+                <h3>Mindfulness Meditation</h3>
+                <p>Learn the art of mindfulness and meditation to reduce stress and enhance your well-being.</p>
+                <a href="tel:8219560758" class="enroll-btn">Call Now</a>
+            </div>
+            <div class="course-card">
+                <h3>Chakra Healing</h3>
+                <p>Balance your energy centers and discover holistic healing through ancient chakra practices.</p>
+                <a href="tel:8219560758" class="enroll-btn">Call Now</a>
+            </div>
+            <div class="course-card">
+                <h3>Yoga for the Soul</h3>
+                <p>Experience spiritual growth and physical harmony with our soul-nourishing yoga sessions.</p>
+                <a href="tel:8219560758" class="enroll-btn">Call Now</a>
+            </div>
+        </div>
+    </section>
+
+
+</body>
+</html>
